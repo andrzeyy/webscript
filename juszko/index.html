@@ -124,11 +124,12 @@ var FILMS=[
   {id:'film-1', n:1, title:'Haul świąteczny z Chin', len:'45–60 s', goal:'Zasięg (TOFU)', ready:true, render:film1},
   {id:'film-2', n:2, title:'Najgorszy outfit z Kako', len:'40–50 s', goal:'Zasięg (TOFU)', ready:true, render:film2},
   {id:'film-zwykly', n:3, title:'Zwykły człowiek vs Kakobuy Creator', len:'35–50 s', goal:'Zasięg (TOFU)', ready:true, render:film3},
-  {id:'film-3', n:4, title:'„90 % z was nie wie”', goal:'Zaufanie (MOFU)', ready:false},
-  {id:'film-4', n:5, title:'Moja pierwsza paczka z Chin', goal:'Zasięg (TOFU)', ready:false},
-  {id:'film-5', n:6, title:'Czy to działa? Test z Kako', goal:'Test nowego formatu', ready:false},
-  {id:'film-6', n:7, title:'Rozdanie na Discordzie', goal:'Konwersja (BOFU)', ready:false},
-  {id:'film-7', n:8, title:'Najlepszy outfit za te same pieniądze', goal:'Zaufanie (MOFU)', ready:false}
+  {id:'film-kmk', n:4, title:'Kiss Marry Kill na repach', len:'40–55 s', goal:'Zasięg (TOFU)', ready:true, render:film4},
+  {id:'film-3', n:5, title:'„90 % z was nie wie”', goal:'Zaufanie (MOFU)', ready:false},
+  {id:'film-4', n:6, title:'Moja pierwsza paczka z Chin', goal:'Zasięg (TOFU)', ready:false},
+  {id:'film-5', n:7, title:'Czy to działa? Test z Kako', goal:'Test nowego formatu', ready:false},
+  {id:'film-6', n:8, title:'Rozdanie na Discordzie', goal:'Konwersja (BOFU)', ready:false},
+  {id:'film-7', n:9, title:'Najlepszy outfit za te same pieniądze', goal:'Zaufanie (MOFU)', ready:false}
 ];
 
 function home(){
@@ -152,7 +153,7 @@ function checklist(key, items){
 }
 
 function film1(){
-  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 1 z 8</span></div>'+
+  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 1 z 9</span></div>'+
   '<header><h1>Haul świąteczny z Chin</h1><div class="meta"><span class="chip red">Film 1</span><span class="chip">45–60 s</span><span class="chip">Cel: Zasięg (TOFU)</span></div></header>'+
   '<section><h2>Zanim nagrasz</h2><div class="note">Sprawdź ceny tych samych rzeczy w Pepco albo Action i wpisz je zamiast [ ]. Muszą być prawdziwe, ludzie to sprawdzą w komentarzach.</div>'+
   '<p class="label">Co jest w paczce</p><ul class="plain glass"><li>skrzaty pluszowe (2 szt.)</li><li>czerwony skrzat (5 szt.)</li><li>świecący skrzat z lampkami (5 szt.)</li><li>napis LED „Merry Christmas” (2 rodzaje)</li><li>poszewki świąteczne na poduszki (2 szt.)</li><li>lampki LED, gałązka z gwiazdkami na USB (2 szt.)</li><li>koc świąteczny</li></ul></section>'+
@@ -184,7 +185,7 @@ function film1(){
 }
 
 function film2(){
-  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 2 z 8</span></div>'+
+  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 2 z 9</span></div>'+
   '<header><h1>Najgorszy outfit z Kako</h1><div class="meta"><span class="chip red">Film 2</span><span class="chip">40–50 s</span><span class="chip">Cel: Zasięg (TOFU)</span></div></header>'+
   '<section><h2>Zanim nagrasz</h2><div class="note">Wybierz 5 najgorszych rzeczy, jakie masz z Kako (albo zamów), i zapisz cenę każdej. Muszą być prawdziwe i naprawdę słabe: krzywe logo, zły materiał, zły rozmiar, dziwny kolor.</div>'+
   '<ul class="plain glass"><li>czapka albo okulary</li><li>góra (bluza / koszulka / kurtka)</li><li>spodnie</li><li>dodatek (torba, skarpety, pasek)</li><li>buty: najgorsza rzecz, zostawiasz na koniec</li></ul></section>'+
@@ -219,7 +220,7 @@ function film2(){
 function film3(){
   function scene(n,t,a,b,extra){return '<li><span class="n">'+n+'</span><span><b>'+t+'</b><em><b>ZWYKŁY:</b> '+a+'</em><em><b>CREATOR:</b> '+b+'</em>'+(extra?'<em>'+extra+'</em>':'')+'</span></li>'}
   function why(t,d){return '<li><span class="n">·</span><span><b>'+t+'</b><em>'+d+'</em></span></li>'}
-  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 3 z 8</span></div>'+
+  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 3 z 9</span></div>'+
   '<header><h1>Zwykły człowiek vs Kakobuy Creator</h1><div class="meta"><span class="chip red">Film 3</span><span class="chip">35–50 s</span><span class="chip">Cel: Zasięg (TOFU)</span></div></header>'+
   '<section><h2>Zanim nagrasz</h2><div class="note">Mówisz tylko w hooku, zaraz po nim, w lock-inie, rehooku, payoffie i na końcu. Resztę robi akcja, a Andrzej dodaje etykiety na ekranie. Wszystko w [ ] wpisujesz prawdziwe.</div>'+
   '<p class="label">Grasz obie postacie</p><ul class="plain glass"><li><b>ZWYKŁY:</b> szara bluza bez logo, znudzony</li><li><b>CREATOR:</b> pełny fit z Kako, paczki w tle</li></ul></section>'+
@@ -261,6 +262,36 @@ function film3(){
   why('Koniec / CTA','Kod mówisz 2 razy. Ostatnie ujęcie łączy się z początkiem, żeby film się zapętlił i ludzie oglądali drugi raz.')+
   '</ol></section>'+
   checklist('film-zwykly',['Hook A, B i C (każdy 2–3 duble)','Zdanie po hooku + lock-in','Rano: obie postacie','Szafa: obie postacie','Zakupy: galeria vs Kako + ceny','Ulica: rozpoznawanie repa','Dzwonek i paczka z Zalando + mama z kartonem','Rehook do kamery + status paczki w apce','Kurier, rozcinanie paczki, zakładanie najlepszej rzeczy','Wieczór: obie postacie','Payoff + koniec (kod 2 razy)','Ostatnie ujęcie: zdejmowanie bluzy i wpisywanie kodu']);
+}
+
+function film4(){
+  function why(t,d){return '<li><span class="n">·</span><span><b>'+t+'</b><em>'+d+'</em></span></li>'}
+  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 4 z 9</span></div>'+
+  '<header><h1>Kiss Marry Kill na repach</h1><div class="meta"><span class="chip red">Film 4</span><span class="chip">40–55 s</span><span class="chip">Cel: Zasięg (TOFU)</span></div></header>'+
+  '<section><h2>Zanim nagrasz</h2><div class="note">Przygotuj 9 rzeczy z Kako na 3 rundy po 3 i zapisz cenę każdej. Ostatnia trójka to Twoje najlepsze rzeczy. Wszystko w [ ] wpisujesz prawdziwe.</div>'+
+  '<p class="label">Zasady (każdy je zna, mówisz najwyżej jednym zdaniem)</p><ul class="plain glass"><li><b>KISS:</b> założę raz</li><li><b>MARRY:</b> noszę zawsze</li><li><b>KILL:</b> wyrzucam albo oddaję</li></ul></section>'+
+  '<section><h2>Hook <small>0–3 s · nagraj oba</small></h2>'+
+  '<p class="label">Wariant A</p><div class="say">„Kiss Marry Kill na repach.”</div>'+
+  '<p class="label">Wariant B · od razu najmocniejsza trójka</p><div class="say">„Kiss Marry Kill: [Ralph Lauren], [Amiri], [Corteiz].”</div>'+
+  '<div class="note">W wariancie B rzeczy są w kadrze od pierwszej sekundy. Wstaw dowolną trójkę, byle to były najmocniejsze, najbardziej znane marki.</div></section>'+
+  '<section><h2>Lock-in <small>zaraz po hooku</small></h2><div class="say">„Ostatnia trójka to moje najlepsze rzeczy. I jedna z nich i tak poleci.”</div></section>'+
+  '<section><h2>Rundy <small>każda rzecz 3–4 s</small></h2><p class="label">Przy każdej rzeczy</p><div class="scheme">'+
+  '<div><span>1</span>z bliska w ruchu</div><div><span>2</span>marka</div><div><span>3</span>cena</div><div><span>4</span>jedno zdanie</div><div><span>5</span>pauza 1 s i decyzja</div></div>'+
+  '<ol class="items">'+
+  '<li><span class="n">1</span><span><b>Runda 1</b><em>Szybka decyzja. Jeśli nagrywasz hook B, tu jest trójka z hooka.</em></span></li>'+
+  '<li><span class="n">2</span><span><b>Runda 2 · zaskoczenie</b><em>Najdroższą rzecz dajesz na KILL, a tanią na MARRY. Pokaż z bliska, czemu droga przegrała.</em></span></li>'+
+  '<li><span class="n">3</span><span><b>Rehook (ok. 25 s)</b><em>„A teraz runda, której nie chciałem nagrywać.” Kładziesz 3 najlepsze rzeczy.</em></span></li>'+
+  '<li><span class="n">4</span><span><b>Runda 3 · najtrudniejsza</b><em>Długo się wahasz: bierzesz jedną, odkładasz, bierzesz drugą. To musi być prawdziwa decyzja.</em></span></li></ol></section>'+
+  '<section><h2>Payoff</h2><p>Zakładasz rzecz z MARRY z rundy 3.</p><div class="say">„Ta zostaje na zawsze.”</div></section>'+
+  '<section><h2>Koniec <small>ostatnie 3 s</small></h2><div class="say">„A ty co byś zabił? Napisz w komentarzu. Kod JUSZKO20 masz w bio. JUSZKO20.”</div></section>'+
+  '<section><h2>Możesz to zmieniać po swojemu</h2><div class="note">Rzeczy, rundy i żarty wybierasz sam. Ważne, żeby każda część dalej robiła swoją robotę.</div><ol class="items">'+
+  why('Hook','Od pierwszego słowa wiadomo, że to Kiss Marry Kill. Najlepiej z najmocniejszymi markami w kadrze.')+
+  why('Lock-in','Obiecuje najtrudniejszą rundę na koniec, więc ludzie zostają do końca. Nie zmieniaj kolejności: najlepsza trójka zawsze idzie ostatnia.')+
+  why('Runda 2','Zaskoczenie budzi tych, którzy zaczęli się nudzić. Każde zaskoczenie jest dobre, byle było prawdziwe.')+
+  why('Rehook','Około 25. sekundy ludzie odpadają najczęściej. To jedno zdanie ich zatrzymuje.')+
+  why('Koniec','Pytanie daje komentarze, a komentarze dają zasięg. Kod mówisz 2 razy.')+
+  '</ol></section>'+
+  checklist('film-kmk',['Hook A i B (każdy 2–3 duble)','Zasady jednym zdaniem + lock-in','Runda 1: 3 rzeczy z bliska + ceny + decyzja','Runda 2: zaskoczenie, droga rzecz z bliska','Rehook do kamery','Runda 3: długie wahanie i decyzja','Zakładanie rzeczy z MARRY','Koniec: pytanie + kod 2 razy']);
 }
 
 function wire(){
