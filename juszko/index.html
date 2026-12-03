@@ -45,7 +45,8 @@ ol.items li:last-child{border-bottom:0}
 ol.items .n{font-weight:700;font-size:17px;color:var(--faint);font-variant-numeric:tabular-nums}
 ol.items li:last-child .n{color:var(--accent)}
 ol.items b{display:block;font-weight:600}
-ol.items em{font-style:normal;color:var(--muted);font-size:14px}
+ol.items em b{display:inline;color:var(--fg);font-weight:600}
+ol.items em{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:2px}
 .checks{display:flex;flex-direction:column;padding:4px 18px;background:var(--card);border:1px solid var(--stroke);border-radius:24px}
 .checks label{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--stroke);cursor:pointer}
 .checks label:last-child{border-bottom:0}
@@ -122,11 +123,12 @@ a.film:hover{background:rgba(255,255,255,.08)}
 var FILMS=[
   {id:'film-1', n:1, title:'Haul świąteczny z Chin', len:'45–60 s', goal:'Zasięg (TOFU)', ready:true, render:film1},
   {id:'film-2', n:2, title:'Najgorszy outfit z Kako', len:'40–50 s', goal:'Zasięg (TOFU)', ready:true, render:film2},
-  {id:'film-3', n:3, title:'„90 % z was nie wie”', goal:'Zaufanie (MOFU)', ready:false},
-  {id:'film-4', n:4, title:'Moja pierwsza paczka z Chin', goal:'Zasięg (TOFU)', ready:false},
-  {id:'film-5', n:5, title:'Czy to działa? Test z Kako', goal:'Test nowego formatu', ready:false},
-  {id:'film-6', n:6, title:'Rozdanie na Discordzie', goal:'Konwersja (BOFU)', ready:false},
-  {id:'film-7', n:7, title:'Najlepszy outfit za te same pieniądze', goal:'Zaufanie (MOFU)', ready:false}
+  {id:'film-zwykly', n:3, title:'Zwykły człowiek vs Kakobuy Creator', len:'35–50 s', goal:'Zasięg (TOFU)', ready:true, render:film3},
+  {id:'film-3', n:4, title:'„90 % z was nie wie”', goal:'Zaufanie (MOFU)', ready:false},
+  {id:'film-4', n:5, title:'Moja pierwsza paczka z Chin', goal:'Zasięg (TOFU)', ready:false},
+  {id:'film-5', n:6, title:'Czy to działa? Test z Kako', goal:'Test nowego formatu', ready:false},
+  {id:'film-6', n:7, title:'Rozdanie na Discordzie', goal:'Konwersja (BOFU)', ready:false},
+  {id:'film-7', n:8, title:'Najlepszy outfit za te same pieniądze', goal:'Zaufanie (MOFU)', ready:false}
 ];
 
 function home(){
@@ -150,7 +152,7 @@ function checklist(key, items){
 }
 
 function film1(){
-  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 1 z 7</span></div>'+
+  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 1 z 8</span></div>'+
   '<header><h1>Haul świąteczny z Chin</h1><div class="meta"><span class="chip red">Film 1</span><span class="chip">45–60 s</span><span class="chip">Cel: Zasięg (TOFU)</span></div></header>'+
   '<section><h2>Zanim nagrasz</h2><div class="note">Sprawdź ceny tych samych rzeczy w Pepco albo Action i wpisz je zamiast [ ]. Muszą być prawdziwe, ludzie to sprawdzą w komentarzach.</div>'+
   '<p class="label">Co jest w paczce</p><ul class="plain glass"><li>skrzaty pluszowe (2 szt.)</li><li>czerwony skrzat (5 szt.)</li><li>świecący skrzat z lampkami (5 szt.)</li><li>napis LED „Merry Christmas” (2 rodzaje)</li><li>poszewki świąteczne na poduszki (2 szt.)</li><li>lampki LED, gałązka z gwiazdkami na USB (2 szt.)</li><li>koc świąteczny</li></ul></section>'+
@@ -182,7 +184,7 @@ function film1(){
 }
 
 function film2(){
-  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 2 z 7</span></div>'+
+  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 2 z 8</span></div>'+
   '<header><h1>Najgorszy outfit z Kako</h1><div class="meta"><span class="chip red">Film 2</span><span class="chip">40–50 s</span><span class="chip">Cel: Zasięg (TOFU)</span></div></header>'+
   '<section><h2>Zanim nagrasz</h2><div class="note">Wybierz 5 najgorszych rzeczy, jakie masz z Kako (albo zamów), i zapisz cenę każdej. Muszą być prawdziwe i naprawdę słabe: krzywe logo, zły materiał, zły rozmiar, dziwny kolor.</div>'+
   '<ul class="plain glass"><li>czapka albo okulary</li><li>góra (bluza / koszulka / kurtka)</li><li>spodnie</li><li>dodatek (torba, skarpety, pasek)</li><li>buty: najgorsza rzecz, zostawiasz na koniec</li></ul></section>'+
@@ -212,6 +214,53 @@ function film2(){
   '<section><h2>Koniec <small>ostatnie 3 s</small></h2><div class="say">„W następnym filmie złożę najlepszy outfit za te same pieniądze. Obserwuj, żeby nie przegapić.”</div>'+
   '<div><span class="text-hook">Część 2: NAJLEPSZY za [X] zł</span></div></section>'+
   checklist('film-2',['Hook A, B i C (każdy 2–3 duble)','Czapka / okulary z bliska + cena','Góra: rozciąganie materiału','Spodnie: przysiad','Dodatek z bliska','Buty: podeszwa, klej','Obrót 360° z daleka','Koniec (zapowiedź części 2)']);
+}
+
+function film3(){
+  function scene(n,t,a,b,extra){return '<li><span class="n">'+n+'</span><span><b>'+t+'</b><em><b>ZWYKŁY:</b> '+a+'</em><em><b>CREATOR:</b> '+b+'</em>'+(extra?'<em>'+extra+'</em>':'')+'</span></li>'}
+  function why(t,d){return '<li><span class="n">·</span><span><b>'+t+'</b><em>'+d+'</em></span></li>'}
+  return '<div class="topbar"><a class="back" href="#" aria-label="Wszystkie filmy">←</a><span class="t">Film 3 z 8</span></div>'+
+  '<header><h1>Zwykły człowiek vs Kakobuy Creator</h1><div class="meta"><span class="chip red">Film 3</span><span class="chip">35–50 s</span><span class="chip">Cel: Zasięg (TOFU)</span></div></header>'+
+  '<section><h2>Zanim nagrasz</h2><div class="note">Mówisz tylko w hooku, zaraz po nim, w lock-inie, rehooku, payoffie i na końcu. Resztę robi akcja, a Andrzej dodaje etykiety na ekranie. Wszystko w [ ] wpisujesz prawdziwe.</div>'+
+  '<p class="label">Grasz obie postacie</p><ul class="plain glass"><li><b>ZWYKŁY:</b> szara bluza bez logo, znudzony</li><li><b>CREATOR:</b> pełny fit z Kako, paczki w tle</li></ul></section>'+
+  '<section><h2>Hook <small>0–3 s · nagraj wszystkie 3</small></h2>'+
+  '<div class="note">Nagrywasz wszystkie 3 początki, reszta filmu jest ta sama. Wrzucamy je jako rolki próbne (Trial Reels), po 48 h ta, która zatrzymała najwięcej ludzi, idzie na TikToka.</div>'+
+  '<p class="label">Wariant A</p><div class="say">„Dzień jako Kakobuy creator vs zwykły człowiek.”</div>'+
+  '<p class="label">Wariant B · faworyt</p><div class="say">„Zwykły człowiek płaci [599] zł za wysyłkę, a creator z Kakobuy płaci [X].”</div>'+
+  '<p class="label">Wariant C</p><div class="say">„Tak wygląda dzień zwykłego człowieka. A tak dzień creatora Kakobuy.”</div>'+
+  '<p class="label">Zaraz po hooku (w każdym wariancie)</p><div class="say">„Czy zastanawiałeś się kiedyś, jak wygląda dzień jako twórca Kakobuy i jakie mam z tego benefity?”</div></section>'+
+  '<section><h2>Lock-in <small>zaraz potem</small></h2><div class="say">„Ale jest jedna rzecz, w której zwykły człowiek zawsze mnie ogrywa. I nie, nie mam darmowego shipa.”</div>'+
+  '<div class="note">To pytanie zostaje bez odpowiedzi aż do rehooku. Dzięki temu ludzie oglądają dalej.</div></section>'+
+  '<section><h2>Sceny <small>każda 2–4 s, jedna akcja</small></h2><ol class="items">'+
+  scene(1,'Rano','budzik, scrolluje TikToka','budzik, od razu apka Kako, status paczki, zdjęcia QC')+
+  scene(2,'Szafa','3 te same bluzy','pełno [marek], fit w 2 sekundy')+
+  scene(3,'Zakupy','w galerii [599] zł, krzywi się','ta sama para z Kako za [X] zł','Oba numery obok siebie na ekranie.')+
+  scene(4,'Ulica','mija kolesia w [Stone Island], nic nie widzi','patrzy 1 s i mówi: „rep, [batch], [X] zł”','Etykieta: rozpoznaję w 1 sekundę.')+
+  scene(5,'Head fake + mama','–','dzwonek, biegnie po paczkę… a to paczka ZWYKŁEGO z Zalando','Potem mama z kartonem z Chin: „Znowu? Co to jest?” Twoja odpowiedź to żart.')+
+  '<li><span class="n">6</span><span><b>REHOOK (ok. 20–25 s), CREATOR do kamery</b><em>„I to jest to. Zwykły człowiek ma buty jutro. Ja czekam [X] dni.”</em><em>Pokazujesz prawdziwy status paczki w apce.</em></span></li>'+
+  scene(7,'Dzień paczki','patrzy przez ramię','kurier, paczka [X] kg, rozcinasz, najlepsza rzecz z bliska, zakładasz na kamerze')+
+  scene(8,'Wieczór','scrolluje cudze haule','nagrywa haul, czyli ten film')+
+  '</ol></section>'+
+  '<section><h2>Payoff</h2><div class="say">„Czekałem [X] dni. Zaoszczędziłem [Y] zł. Warto.”</div></section>'+
+  '<section><h2>Koniec <small>ostatnie 3 s</small></h2><div class="say">„Chcesz być po tej stronie? Kod JUSZKO20 w bio. JUSZKO20.”</div>'+
+  '<p>Ostatnie ujęcie: ZWYKŁY zdejmuje szarą bluzę i wpisuje kod w apce. Film zapętla się do początku.</p></section>'+
+  '<section><h2>Pytania, które trzymają widza</h2><ol class="items">'+
+  '<li><span class="n">1</span><span><b>Kto wygra ten dzień?</b><em>Otwiera hook, zamyka payoff.</em></span></li>'+
+  '<li><span class="n">2</span><span><b>W czym zwykły wygrywa?</b><em>Otwiera lock-in, zamyka rehook.</em></span></li>'+
+  '<li><span class="n">3</span><span><b>Ile to kosztuje na Kako?</b><em>Otwiera hook B, zamyka scena 3.</em></span></li>'+
+  '<li><span class="n">4</span><span><b>Czy warto czekać?</b><em>Otwiera rehook, zamyka payoff z liczbą.</em></span></li></ol></section>'+
+  '<section><h2>Możesz to zmieniać po swojemu</h2>'+
+  '<div class="note">Zmieniaj słowa, sceny i żarty, jak chcesz. Ważne, żeby każda część dalej robiła swoją robotę. Poniżej masz, po co jest każda.</div><ol class="items">'+
+  why('Hook (pierwsze 3 s)','Ma od razu powiedzieć, o czym jest film. Pierwsze zdanie musi samo nazwać temat (zwykły człowiek vs creator, kasa, wysyłka). Jak zmieniasz, zostaw konkret: liczbę, cenę albo znaną nazwę.')+
+  why('Zdanie po hooku','Mówi widzowi, co dostanie, jak zostanie. Krótko, jedno zdanie.')+
+  why('Lock-in','Zadaje pytanie, na które odpowiedź pada dopiero w połowie filmu. Możesz zmienić słowa, ale pytanie musi zostać otwarte aż do rehooku. Nie zdradzaj odpowiedzi wcześniej.')+
+  why('Sceny','Każda scena to jedna akcja i każda kolejna jest mocniejsza od poprzedniej. Możesz wymienić scenę na swoją, byle była krótka (2–4 s) i pokazywała różnicę między ZWYKŁYM a CREATOREM.')+
+  why('Head fake (scena 5)','Widz myśli, że wie, co się stanie, a dzieje się coś innego. To budzi tych, którzy zaczęli się nudzić. Możesz wymyślić inny, byle zaskakiwał.')+
+  why('Rehook (ok. 20–25 s)','To moment, w którym ludzie najczęściej odpadają. Tu pada odpowiedź na pytanie z lock-inu i od razu rodzi się nowe („czy warto czekać?”). Nie przesuwaj go na sam koniec.')+
+  why('Payoff','Zamyka film konkretną liczbą, nie opinią. Liczby muszą być prawdziwe, ludzie to sprawdzą w komentarzach.')+
+  why('Koniec / CTA','Kod mówisz 2 razy. Ostatnie ujęcie łączy się z początkiem, żeby film się zapętlił i ludzie oglądali drugi raz.')+
+  '</ol></section>'+
+  checklist('film-zwykly',['Hook A, B i C (każdy 2–3 duble)','Zdanie po hooku + lock-in','Rano: obie postacie','Szafa: obie postacie','Zakupy: galeria vs Kako + ceny','Ulica: rozpoznawanie repa','Dzwonek i paczka z Zalando + mama z kartonem','Rehook do kamery + status paczki w apce','Kurier, rozcinanie paczki, zakładanie najlepszej rzeczy','Wieczór: obie postacie','Payoff + koniec (kod 2 razy)','Ostatnie ujęcie: zdejmowanie bluzy i wpisywanie kodu']);
 }
 
 function wire(){
